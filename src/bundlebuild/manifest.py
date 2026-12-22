@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+import datetime as dt
 from enum import StrEnum
 from pathlib import Path
 
@@ -31,7 +31,7 @@ class Document(BaseModel):
     tab: str  # "1", "12A", "B-3"; a string because tabs are labels, not numbers
     title: str
     file: Path
-    date: date | str | None = None
+    date: dt.date | str | None = None  # `date | str` would read this field as the type
     description: str | None = None
     citation: str | None = Field(
         default=None, description="for authorities bundles: the neutral/report citation"
@@ -61,7 +61,7 @@ class Document(BaseModel):
     def date_label(self) -> str:
         if self.date is None:
             return "Undated"
-        if isinstance(self.date, date):
+        if isinstance(self.date, dt.date):
             return self.date.strftime("%d %b %Y")
         return str(self.date)
 
