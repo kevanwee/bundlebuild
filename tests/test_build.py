@@ -152,3 +152,14 @@ def test_stamp_is_readable_from_buffer():
     c.save()
     buf.seek(0)
     assert len(PdfReader(buf).pages) == 1
+
+
+def test_unquoted_yaml_dates_and_shipped_examples_load(tmp_path):
+    examples = Path(__file__).parent.parent / "examples"
+    bundle = load_manifest(examples / "bundle.yaml")
+    assert bundle.sections[0].documents[0].date_label == "02 Mar 2026"
+    assert load_manifest(examples / "authorities.yaml").sections
+    (tmp_path / "m.yaml").write_text(
+        "title: T\nsections:\n  - title: S\n    documents:\n"
+        "      - {tab: '1', title: D, date: circa 2019, file: d.pdf}\n", encoding="utf-8")
+    assert load_manifest(tmp_path / "m.yaml").sections[0].documents[0].date_label == "circa 2019"

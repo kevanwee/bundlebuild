@@ -205,8 +205,8 @@ def build(m: Manifest, *, skip_check: bool = False) -> BuildResult:
             label = m.stamp.label(row.first + sel.index(i))
             w, h = float(page.mediabox.width), float(page.mediabox.height)
             overlay = _stamp_overlay(w, h, label, m)
-            page.merge_page(overlay.pages[0])
-            writer.add_page(page)
+            # Stamp the writer's copy: pypdf 7 refuses to change a page that belongs to a reader.
+            writer.add_page(page).merge_page(overlay.pages[0])
 
     # 4. bookmarks
     section_items = {}
