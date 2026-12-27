@@ -4,6 +4,8 @@ Court bundles from a YAML index. Merge the PDFs, stamp continuous page numbers, 
 hyperlinked index and PDF bookmarks, and pre-flight everything so the missing exhibit is
 found at your desk rather than at the registry.
 
+Part of [somnoire](https://github.com/kevanwee/somnoire), a stack of skills for legal professionals.
+
 ```yaml
 title: Bundle of Documents
 case: HC/OC 123/2026
